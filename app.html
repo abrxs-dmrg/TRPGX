@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taimanin RPG English</title>
+<link rel="icon" href="/logo.png">
+<style>
+:root{--bg:#f3f2ef;--panel:#fff;--soft:#f7f6f3;--ink:#1b1c20;--dim:#62656f;--line:#e0dfda;--acc:#b8322a;--acc-soft:#b8322a14;--acc-ink:#fff;--ok:#2b7a45;--warn:#9a5b00;--bar:#e7e5e0;--shadow:0 1px 2px #0000000d,0 4px 16px #0000000a}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--panel:#1d1f23;--soft:#24262b;--ink:#ecebe8;--dim:#9fa2aa;--line:#2f3238;--acc:#e8645a;--acc-soft:#e8645a1f;--acc-ink:#1a0806;--ok:#6cc088;--warn:#e0a850;--bar:#2c2f35;--shadow:0 1px 2px #0006}}
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:0 24px;height:58px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--acc-ink);font-style:normal;font-size:14px;letter-spacing:-.5px}
+nav{display:flex;gap:2px;height:100%}
+nav button{border:0;background:none;padding:0 14px;color:var(--dim);font:inherit;font-weight:550;cursor:pointer;border-bottom:2px solid transparent;border-radius:0}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--dim);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok)}.dot.busy{background:var(--warn)}
+main{max-width:1120px;margin:0 auto;padding:26px 24px 60px;display:grid;gap:18px}
+.page{display:grid;gap:18px}
+section,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+h2{font-size:16px;margin:0 0 4px;font-weight:650}
+h3{font-size:14px;margin:0 0 6px;font-weight:650}
+p{margin:0}
+.sub{color:var(--dim);font-size:14px;margin:0 0 14px}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:8px}
+button{border:1px solid var(--line);background:var(--panel);padding:7px 15px;cursor:pointer;font-weight:550}
+button:hover:not(:disabled){border-color:var(--dim)}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button.main:hover:not(:disabled){filter:brightness(1.08)}
+button.link{border:0;background:none;padding:0;color:var(--acc);font-weight:500}
+button.small{padding:3px 10px;font-size:13px}
+input,select,textarea{border:1px solid var(--line);background:var(--soft);padding:7px 11px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.warn{color:var(--warn)}.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--dim);border-top:0;font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--bar);overflow:hidden;min-width:60px}
+.meter b{display:block;height:100%;background:var(--acc);border-radius:3px}
+.meter.ok b{background:var(--ok)}
+progress{width:100%;height:8px;accent-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.play{display:grid;gap:12px;align-content:start;border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.play .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.play h2{font-size:22px}
+.play button.main{font-size:16px;padding:11px 20px;justify-self:start}
+.hero{background:linear-gradient(135deg,var(--acc-soft),transparent 60%),var(--panel)}
+.stat{display:grid;gap:4px}
+.stat strong{font-size:22px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chip.acc{background:var(--acc-soft);border-color:transparent;color:var(--acc);font-weight:600}
+.chip.ok{color:var(--ok);font-weight:600}
+.cov{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr minmax(90px,auto);gap:6px 12px;align-items:center;font-size:13px}
+.packs{display:grid;gap:14px}
+.pack.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--shadow)}
+.pack .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details pre{margin:6px 0 12px;padding:10px;background:var(--soft);border-radius:8px;white-space:pre-wrap;font:12.5px/1.5 Consolas,monospace;color:var(--dim)}
+.missing{max-height:160px;overflow:auto;font:12.5px/1.6 Consolas,monospace;color:var(--dim);margin-top:6px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--dim)}
+.drop.over{border-color:var(--acc);background:var(--acc-soft)}
+.list td:nth-child(1){width:44%;white-space:pre-wrap;overflow-wrap:anywhere}
+.list textarea{width:100%;resize:vertical;min-height:40px;field-sizing:content}
+.by{font-size:12.5px;color:var(--dim)}
+.alt{display:flex;gap:8px;align-items:baseline;font-size:13px;margin-top:5px}
+.scenes{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.scenes td{padding:5px 10px}
+.stats{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0 0;font-size:14px}
+.stats b{font-variant-numeric:tabular-nums}
+pre.log{margin:0;white-space:pre-wrap;font:12.5px/1.5 Consolas,monospace;color:var(--dim);max-height:220px;overflow:auto}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;z-index:10;max-width:90vw}
+#toast button{background:transparent;color:inherit;border-color:#fff6}
+#bye{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i>EN</i><span>Taimanin RPG English</span></div>
+  <nav role="tablist">
+    <button role="tab" data-tab="home" aria-selected="true">Home</button>
+    <button role="tab" data-tab="translate" aria-selected="false">Translate</button>
+    <button role="tab" data-tab="edit" aria-selected="false">Review</button>
+    <button role="tab" data-tab="packs" aria-selected="false">Packs</button>
+    <button role="tab" data-tab="setup" aria-selected="false">Settings</button>
+  </nav>
+  <span class="grow"></span>
+  <span class="pill"><span class="dot" id="gdot"></span><span id="game">Starting</span></span>
+  <button id="quit" title="Close this app. The game window stays open.">Close app</button>
+</header>
+
+<main>
+  <section id="error" class="warn" role="alert" hidden></section>
+
+  <section id="working" hidden aria-live="polite">
+    <div class="row between"><h2 id="task"></h2><button id="stop">Stop</button></div>
+    <p id="what" class="dim small" style="margin:2px 0 12px"></p>
+    <progress id="bar"></progress>
+    <div id="count" class="stats"></div>
+    <table id="recent" class="small" style="margin-top:10px"></table>
+  </section>
+  <section id="resume" hidden>
+    <h2 id="rtitle"></h2>
+    <p id="rwhat" class="sub"></p>
+    <div class="row"><button class="main" id="rgo">Resume</button><button id="rdrop">Forget it</button></div>
+  </section>
+
+  <!-- HOME -->
+  <div class="page" data-page="home">
+    <div class="grid2">
+      <div class="play hero">
+        <span class="tag">All ages</span>
+        <h2>DMM GAMES</h2>
+        <p class="dim">Taimanin RPG in its own window, in English.</p>
+        <button class="main" id="play">Play</button>
+        <div class="row small"><button class="link" id="out-dmm">Sign out / switch account</button></div>
+      </div>
+      <div class="play hero">
+        <span class="tag">R18</span>
+        <h2>FANZA GAMES</h2>
+        <p class="dim">Taimanin RPGX in its own window, in English.</p>
+        <button class="main" id="play18">Play</button>
+        <div class="row small"><button class="link" id="out-fanza">Sign out / switch account</button></div>
+      </div>
+    </div>
+    <label class="row small dim"><input type="checkbox" id="autoquit"> Close this app when the game opens (it is only needed for translating)</label>
+
+    <div class="grid2">
+      <section>
+        <div class="row between"><h2>In the game</h2><button class="link" data-go="packs">Change pack</button></div>
+        <p class="sub" id="hpack">No text pack yet.</p>
+        <div class="cov" id="hcov"></div>
+      </section>
+      <section>
+        <div class="row between"><h2>Translation</h2><button class="link" data-go="translate">Translate more</button></div>
+        <p class="sub" id="htr"></p>
+        <div class="cov" id="hprog"></div>
+      </section>
+    </div>
+
+    <section id="first">
+      <details id="firstd" open>
+        <summary><h2 style="display:inline">Browser setup</h2> <span class="dim small">once per browser; the game stays in Japanese until it is done</span></summary>
+        <ol class="steps" style="margin-top:10px">
+          <li>Install <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> in Chrome, Edge or Brave.</li>
+          <li><b>Allow user scripts.</b> Press <b>Set up the game browser</b> below: it opens Tampermonkey's details page in the browser the game uses. Turn on <b>Allow User Scripts</b> there.
+            Or do it by hand: open the browser's Extensions page (<code>chrome://extensions</code>), choose <b>Details</b> under Tampermonkey and turn on <b>Allow User Scripts</b>.
+            In browsers without that switch, turn on <b>Developer mode</b> at the top right of the Extensions page instead. Without this, Tampermonkey cannot run the script.</li>
+          <li><a href="/trpgx-english.user.js">Install the game script</a> (Set up the game browser also opens it), and press <b>Install</b>.</li>
+          <li>Press <b>Play</b> and sign in with your own DMM or FANZA account. The browser remembers it.</li>
+        </ol>
+        <div class="row" style="margin-top:12px"><button id="hsetup">Set up the game browser</button><span class="dim small">With a VPN (Settings, Game connection) the game has a browser profile of its own: set it up there too.</span></div>
+        <p class="dim small" style="margin-top:10px">To translate new content yourself, set up a model in Settings. To only play, a pack from someone else is enough: add it in Packs.</p>
+      </details>
+    </section>
+  </div>
+
+  <!-- TRANSLATE -->
+  <div class="page" data-page="translate" hidden>
+    <section>
+      <h2>Menus, skills and items</h2>
+      <p class="sub">Text in the game's screens, buttons and lists.</p>
+      <table><thead><tr><th></th><th>Category</th><th style="width:34%">Progress</th><th class="num">Done</th></tr></thead><tbody id="groups"></tbody></table>
+      <div class="row" style="margin-top:14px"><button class="main" id="go">Translate selected</button>
+        <label class="small"><input type="checkbox" id="redo"> Replace earlier machine translations</label></div>
+    </section>
+    <section>
+      <h2>Story</h2>
+      <p class="sub">Choose a kind of story to see its scenes, or pick scenes one by one.</p>
+      <div class="row" style="margin-bottom:10px">
+        <select id="skind" aria-label="Kind of story"></select>
+        <input id="sfilter" placeholder="Filter, e.g. c001" aria-label="Filter scenes">
+        <label class="small"><input type="checkbox" id="stodo" checked> Only unfinished</label>
+        <button id="sall">Select all shown</button><button id="snone">Clear</button><span id="scount" class="dim small"></span></div>
+      <div class="scenes"><table><tbody id="sscenes"></tbody></table></div>
+      <div class="row" style="margin-top:14px"><button class="main" id="sgo">Translate selected scenes</button>
+        <label class="small"><input type="checkbox" id="sredo"> Replace earlier machine translations</label></div>
+      <p class="dim small" style="margin-top:10px">Replaced lines are kept, so you can compare models and switch back in Packs.</p>
+    </section>
+    <section>
+      <h2>Adult scenes (R18)</h2>
+      <p class="sub">The scenes of the adult edition (Taimanin RPGX on FANZA). Same model and checks as the story.</p>
+      <div class="row" style="margin-bottom:10px">
+        <select id="akind" aria-label="Kind of adult scene"></select>
+        <input id="afilter" placeholder="Filter, e.g. chr_0001" aria-label="Filter adult scenes">
+        <label class="small"><input type="checkbox" id="atodo" checked> Only unfinished</label>
+        <button id="aall">Select all shown</button><button id="anone">Clear</button><span id="acount" class="dim small"></span></div>
+      <div class="scenes"><table><tbody id="ascenes"></tbody></table></div>
+      <div class="row" style="margin-top:14px"><button class="main" id="ago">Translate selected scenes</button>
+        <label class="small"><input type="checkbox" id="aredo"> Replace earlier machine translations</label></div>
+    </section>
+    <section>
+      <h2>Game updates</h2>
+      <p class="sub">After the game adds content, fetch it here. Finished translations are kept; only new or changed lines need translating.</p>
+      <div class="row"><button id="update">Check for new game content</button><button id="build">Rebuild my pack</button></div>
+      <pre class="log" id="log" style="margin-top:14px"></pre>
+    </section>
+  </div>
+
+  <!-- REVIEW -->
+  <section class="page" data-page="edit" hidden>
+    <div class="row" style="margin-bottom:6px"><select id="egroup" aria-label="Category or scene"></select>
+      <input id="escene" placeholder="or a scene, e.g. c001_s01a" aria-label="Scene name">
+      <input id="eq" placeholder="Search" aria-label="Search text">
+      <select id="eshow" aria-label="Show"><option value="all">All lines</option><option value="todo">Not translated</option><option value="done">Translated</option><option value="alt">Translated more than once</option><option value="rejected">Rejected by the checks</option></select>
+      <span id="etotal" class="dim small"></span></div>
+    <table class="list"><tbody id="rows"></tbody></table>
+    <div class="row" style="margin-top:12px"><button id="prev">Previous</button><button id="next">Next</button></div>
+  </section>
+
+  <!-- PACKS -->
+  <div class="page" data-page="packs" hidden>
+    <section>
+      <h2>Your packs</h2>
+      <p class="sub">Every pack here shows what it translates of the game and what it is missing. The one marked "In the game" is what the game loads while this app runs; players without the app add a pack file in the Tampermonkey menu, "English text packs".</p>
+      <div class="drop" id="drop">Drop a <b>.trpgx</b> pack here, or <label class="link" style="cursor:pointer;color:var(--acc)"><input type="file" id="pfile" accept=".trpgx,.json,.gz" hidden>choose a file</label>, to see what it covers before using it.</div>
+      <div class="packs" id="library" style="margin-top:16px"><p class="dim">Reading packs</p></div>
+    </section>
+    <section>
+      <h2>Make my pack</h2>
+      <p class="sub">Your pack is built from everything translated in this app. Choose what goes in. Where a part was translated more than once (another model, a pack you added), you can switch the whole part to that version.</p>
+      <table><thead><tr><th>Include</th><th>Part</th><th class="num">Translated</th><th>Translated by</th><th>Switch to</th></tr></thead><tbody id="parts"><tr><td colspan="5" class="dim">Counting lines</td></tr></tbody></table>
+      <label class="row small" style="margin-top:12px"><input type="checkbox" id="ppics"> Redrawn picture labels (menu buttons and banners)</label>
+      <div class="row" style="margin-top:14px"><input id="pname" placeholder="Pack name" aria-label="Pack name"><input id="pauthor" placeholder="Your name or nickname" aria-label="Author"><input id="pnotes" size="34" placeholder="Notes" aria-label="Notes"></div>
+      <div class="row" style="margin-top:14px"><button class="main" id="pmake">Build my pack</button></div>
+      <p class="dim small" style="margin-top:10px">A pack holds only English lines and fingerprints of the Japanese ones, no game text or files. It lists what is in it, which models made the lines and the instructions they were given.</p>
+      <details style="margin-top:14px" id="pprompts"><summary>Instructions the model is given</summary><div id="prompts" style="margin-top:10px"></div></details>
+    </section>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page" data-page="setup" hidden>
+    <section><h2>Translation model</h2><p class="sub">Runs on this PC's graphics card. Only needed to translate; playing with a pack needs none of this.</p>
+      <table><tbody id="models"></tbody></table>
+      <div class="row" style="margin-top:14px"><input id="hf" size="44" placeholder="owner/repo/file.gguf from Hugging Face" aria-label="Hugging Face model file"><button id="hfgo">Download</button>
+        <button id="unload">Free graphics memory</button></div>
+      <div class="row" style="margin-top:14px" id="engine"></div></section>
+    <section><h2>Other AI server</h2>
+      <p class="sub">For LM Studio, Ollama or another OpenAI-style server. Game text is sent to that address.</p>
+      <div class="row"><input id="apiurl" size="34" placeholder="http://127.0.0.1:1234/v1" aria-label="Server address"><input id="apimodel" placeholder="Model name" aria-label="Model name"><button id="apigo">Use this server</button></div></section>
+    <section><h2>Game connection</h2>
+      <p class="sub">Play through your own VPN or a proxy, for example where the game is not offered in your country. Only the game window goes through it; the rest of this PC does not.</p>
+      <div class="row"><select id="nhow" aria-label="Connection"><option value="direct">Direct (no VPN)</option><option value="vpn">VPN: WireGuard file</option><option value="proxy">Proxy address</option></select>
+        <input id="nfile" size="44" placeholder="C:\path\to\your-vpn.conf" aria-label="WireGuard file"><input id="nproxy" size="30" placeholder="socks5://127.0.0.1:1080" aria-label="Proxy address">
+        <button id="ngo">Save</button><button id="nsetup">Set up the game browser</button></div>
+      <p class="dim small" id="nnote" style="margin-top:10px"></p>
+      <details style="margin-top:10px"><summary>How to set up a VPN</summary><ol class="steps small" style="margin-top:8px">
+        <li>In your VPN account (Mullvad, Proton VPN, IVPN and others), download a WireGuard configuration file for the country you want.</li>
+        <li>Download <a href="https://github.com/windtf/wireproxy/releases" target="_blank" rel="noopener">wireproxy</a> (wireproxy_windows_amd64 on most PCs), unpack it and put wireproxy.exe in the <code>vpn</code> folder of this app.</li>
+        <li>Choose "VPN: WireGuard file" above, enter where the file is and Save.</li>
+        <li>Press Play. The game opens in a browser profile of its own, because a browser that is already open ignores VPN settings. The first time, install Tampermonkey in that window.</li>
+        <li>Press "Set up the game browser": it opens that profile with its toolbar, at Tampermonkey's details (turn on "Allow User Scripts") and the game script (press Install). Sign in to DMM or FANZA, close it and press Play.</li>
+      </ol></details></section>
+    <section><h2>Browser script</h2>
+      <p class="sub">The script puts the English into the game. Install it once in Tampermonkey.</p>
+      <div class="row"><a href="/trpgx-english.user.js">Install the game script</a><span class="dim">·</span><a href="/trpgx-dev.user.js">Development copy</a><span class="dim small">(reads the script file from this folder on every load; needs "Allow access to file URLs")</span></div></section>
+  </div>
+</main>
+
+<div id="toast" hidden role="status"><span id="tmsg"></span><span id="tact"></span></div>
+<div id="bye" hidden><div><h2>The app is closed</h2><p class="dim">The game keeps running. You can close this window.</p></div></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; };
+const n = x => Number(x || 0).toLocaleString();
+const pc = (a, b) => b ? Math.floor(a * 100 / b) : 0;
+const meter = (a, b) => el('div', { className: 'meter' + (b && a >= b ? ' ok' : '') }, el('b', { style: `width:${pc(a, b)}%` }));
+const minutes = s => s < 90 ? 'under 2 min' : s < 5400 ? `about ${Math.round(s / 60)} min` : `about ${(s / 3600).toFixed(1)} hours`;
+const ago = t => { const s = Date.now() / 1000 - t; return s < 90 ? 'just now' : s < 5400 ? `${Math.round(s / 60)} min ago` : s < 129600 ? `${Math.round(s / 3600)} hours ago` : `${Math.round(s / 86400)} days ago`; };
+const KINDS = [['tutorial', 'Tutorial'], ['chr_', 'Character scenes'], ['es', 'Story events'], ['em', 'Map events'], ['er', 'Raid events'], ['ea', 'Other events'], ['c', 'Main story']];
+const kindOfScene = id => (KINDS.find(([k]) => id.startsWith(k) && (k !== 'c' || /^c\d/.test(id))) || [0, 'Other scenes'])[1];
+const ADULT_KINDS = [['ex_', 'Extra scenes'], ['kar_', 'Other unit scenes'], ['chr_', 'Character scenes']];
+const kindOfAdult = id => (ADULT_KINDS.find(([k]) => id.startsWith(k)) || [0, 'Other scenes'])[1];
+const isAdult = id => id.endsWith('_r18');
+let st = null, picked = new Set(['menus']), spicked = new Set(), apicked = new Set(), allScenes = [], at = 0, lib = null, include = null, sum = null, justAdded = null;
+
+function fail(m) { $('#error').textContent = m; $('#error').hidden = !m; }
+let tt = 0;
+function toast(msg, ...actions) { $('#tmsg').textContent = msg; $('#tact').replaceChildren(...actions); $('#toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('#toast').hidden = true, actions.length ? 20000 : 6000); }
+async function get(u) { const r = await fetch(u), j = await r.json(); if (!r.ok) throw Error(j.error); return j; }
+async function post(u, b = {}) {
+  try {
+    const r = await fetch(u, { method: 'POST', headers: { 'X-TRPGX': '1' }, body: JSON.stringify(b) }), j = await r.json();
+    if (!r.ok) throw Error(j.error);
+    fail(''); refresh(); return j;
+  } catch (e) { fail(e.message); return null; }
+}
+function show(tab) {
+  $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === tab));
+  $$('[data-page]').forEach(p => p.hidden = p.dataset.page !== tab);
+  if (tab === 'packs') { loadLibrary(); loadSummary(); }
+  if (tab === 'edit') { if (!$('#egroup').options.length) $('#egroup').append(...st.groups.map(g => el('option', { value: g.id, textContent: g.label })), el('option', { value: '*story', textContent: 'All story scenes' }), el('option', { value: '*adult', textContent: 'All adult scenes (R18)' })); loadRows(); }
+  scrollTo(0, 0);
+}
+$$('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+
+// ---------- state ----------
+const kindOf = w => w.kind === 'story' ? (w.count === 1 ? 'story scene' : 'story scenes') : (w.count === 1 ? 'category' : 'categories');
+const stat = (label, value, cls = '') => el('span', { className: cls }, label + ' ', el('b', { textContent: value }));
+function describe(w) { const more = w.count - w.names.length; return (w.kind === 'story' ? 'Scenes ' : 'Categories ') + w.names.join(', ') + (more > 0 ? ` and ${n(more)} more` : '') + (w.redo ? '. Replacing earlier machine translations.' : '.'); }
+async function refresh() {
+  try { st = await get('/api/state'); } catch { $('#game').textContent = 'The app is not running'; $('#gdot').className = 'dot'; return; }
+  const w = st.work, outside = w && w.state === 'running' && w.outside && !st.task;
+  const j = st.job || (outside ? w : null), busy = !!st.task || outside;
+  if (st.error) fail(st.error);
+  $('#working').hidden = !busy;
+  $('#task').textContent = j && w ? `Translating ${n(w.count)} ${kindOf(w)}` : st.task ? st.task[0].toUpperCase() + st.task.slice(1) : '';
+  $('#what').textContent = j && w ? describe(w) + (j.model ? ` Model: ${j.model}.` : '') + (outside ? ' Started from the command line.' : '') + ` Started ${ago(w.started)}.` : '';
+  $('#stop').hidden = !j;
+  const [d, t] = st.prog || (j ? [j.done, j.total] : [0, 0]);
+  if (t) { $('#bar').max = t; $('#bar').value = d; } else $('#bar').removeAttribute('value');
+  $('#count').replaceChildren(...(st.prog ? [stat('Downloaded', `${(d / 1e9).toFixed(1)} of ${(t / 1e9).toFixed(1)} GB`)] : j && j.total ? [
+    stat('Lines', `${n(d)} of ${n(t)} (${pc(d, t)}%)`),
+    ...(w && w.count > 1 ? [stat(w.kind === 'story' ? 'Scenes finished' : 'Categories finished', `${n(j.finished)} of ${n(w.count)}`)] : []),
+    ...(j.eta ? [stat('Time left', minutes(j.eta))] : []),
+    ...(j.failed ? [stat('Rejected, left in Japanese', n(j.failed), 'warn')] : [])] : [el('span', { className: 'dim', textContent: busy ? 'Getting ready (loading the model can take a minute)' : '' })]));
+  $('#recent').replaceChildren(...(busy && j ? j.recent.slice(0, 4) : []).map(r => el('tr', {}, el('td', { textContent: r.ja.slice(0, 80) }), el('td', { textContent: r.why ? 'Rejected: ' + r.why : r.en.slice(0, 110), className: r.why ? 'warn' : '' }))));
+  const open = w && !busy && ['stopped', 'interrupted', 'failed'].includes(w.state) && w.left > 0;
+  $('#resume').hidden = !open;
+  if (open) {
+    $('#rtitle').textContent = w.state === 'stopped' ? 'A translation was stopped' : 'A translation did not finish';
+    $('#rwhat').textContent = `${n(w.left)} of ${n(w.count)} ${kindOf(w)} still to do, ${n(w.done)} lines done ${ago(w.updated)}${w.model ? ' with ' + w.model : ''}. Resume carries on where it left off. ` + describe(w);
+  }
+  // header
+  $('#gdot').className = 'dot ' + (busy ? 'busy' : st.game && Date.now() / 1000 - st.game < 900 ? 'on' : '');
+  $('#game').textContent = busy ? 'Working' : !st.pack ? 'No pack yet' : st.game ? `Game loaded the pack ${ago(st.game)}` : 'Ready. Start the game';
+  // home
+  const p = st.pack;
+  $('#hpack').textContent = p ? `${p.name}${p.author ? ' by ' + p.author : ''}${p.id === 'mine' ? ' (your pack)' : ''}: ${n(p.lines)} lines, made ${p.date}.` : 'No text pack yet. Build one in Packs, or add one from someone else.';
+  const ui = st.groups.filter(g => g.id !== 'voices'), uiDone = ui.reduce((a, g) => a + g.done, 0), uiAll = ui.reduce((a, g) => a + g.total, 0);
+  const tot = adult => allScenes.filter(s => isAdult(s.id) === adult).reduce((a, s) => [a[0] + s.done, a[1] + s.total], [0, 0]);
+  const [sd, sa] = tot(false), [ad, aa] = tot(true);
+  $('#htr').textContent = busy ? 'Translating now; see the progress above.' : open ? 'A translation is waiting to be resumed.' : st.engine ? 'Nothing running.' : 'Set up a model in Settings to translate here.';
+  $('#hprog').replaceChildren(...[['Menus, skills and items', uiDone, uiAll], ['Story', sd, sa], ['Adult scenes (R18)', ad, aa], ['Voice lines', (st.groups.find(g => g.id === 'voices') || {}).done, (st.groups.find(g => g.id === 'voices') || {}).total]]
+    .flatMap(([l, a, b]) => [el('span', { textContent: l }), meter(a, b), el('span', { className: 'num dim', textContent: b ? `${pc(a, b)}%` : '' })]));
+  if (!$('#firstd').dataset.set) { $('#firstd').open = !(p && st.game); $('#firstd').dataset.set = 1; }
+  // translate
+  $('#groups').replaceChildren(...st.groups.map(g => {
+    const c = el('input', { type: 'checkbox', checked: picked.has(g.id), ariaLabel: g.label, onchange: e => e.target.checked ? picked.add(g.id) : picked.delete(g.id) });
+    return el('tr', {}, el('td', {}, c), el('td', { textContent: g.label }), el('td', {}, meter(g.done, g.total)), el('td', { className: 'num', textContent: `${n(g.done)} / ${n(g.total)}` }));
+  }));
+  $('#log').textContent = st.log.join('\n');
+  // settings
+  $('#models').replaceChildren(...st.models.map(m => {
+    const on = !st.conf.api_url && m.file === st.conf.model;
+    const b = el('button', { className: on ? '' : m.installed ? 'main' : '', textContent: on ? 'In use' : m.installed ? 'Use' : `Download ${m.gb} GB`, disabled: on || busy, onclick: () => post(m.installed ? '/api/model' : '/api/pull', { model: m.file }) });
+    return el('tr', {}, el('td', {}, el('strong', { textContent: m.file }), el('div', { className: 'dim small', textContent: m.note })), el('td', { className: 'num' }, b));
+  }));
+  for (const [i, k] of [['#apiurl', 'api_url'], ['#apimodel', 'api_model']]) if (document.activeElement !== $(i) && !$(i).value) $(i).value = st.conf[k];
+  $('#engine').replaceChildren(st.engine ? el('span', { className: 'ok small', textContent: 'Translation engine installed' }) : el('button', { textContent: 'Install translation engine (about 0.8 GB)', disabled: busy, onclick: () => post('/api/setup') }));
+  for (const k of ['name', 'author', 'notes']) if (!$('#p' + k).dataset.set) { $('#p' + k).value = st.about[k] || ''; $('#p' + k).dataset.set = 1; }
+  if (!$('#ppics').dataset.set) { $('#ppics').checked = st.about.pictures !== false; $('#ppics').dataset.set = 1; }
+  drawNet();
+  for (const b of ['#go', '#sgo', '#ago', '#update', '#build', '#hfgo', '#pmake', '#rgo', '#rdrop']) $(b).disabled = busy;
+}
+
+// ---------- game connection ----------
+function drawNet() {
+  const c = st.net || {}, how = c.vpn ? 'vpn' : c.proxy ? 'proxy' : 'direct';
+  if (!$('#nhow').dataset.set) { $('#nhow').value = how; $('#nfile').value = c.vpn || ''; $('#nproxy').value = c.vpn ? '' : c.proxy || ''; $('#nhow').dataset.set = 1; }
+  const pick = $('#nhow').value;
+  $('#nfile').hidden = pick !== 'vpn'; $('#nproxy').hidden = pick !== 'proxy';
+  $('#nnote').textContent = how === 'direct' ? 'The game connects directly.'
+    : (how === 'vpn' ? `The game goes through the VPN in ${c.vpn.split(/[\\/]/).pop()}` + (c.running ? ' (connected).' : '.') + (c.wireproxy ? '' : ' wireproxy is missing: put wireproxy.exe in the vpn folder.')
+      : `The game goes through ${c.proxy}.`) + ' It opens in its own browser profile (the game-browser folder).';
+}
+$('#nhow').onchange = () => drawNet();
+$('#nsetup').onclick = $('#hsetup').onclick = async () => { if (await post('/api/netsetup')) toast('Opened the browser the game uses: turn on "Allow User Scripts" in Tampermonkey\'s details and install the game script.'); };
+$('#ngo').onclick = async () => {
+  const how = $('#nhow').value;
+  if (await post('/api/net', { how, file: $('#nfile').value, proxy: $('#nproxy').value })) { $('#nhow').dataset.set = ''; toast(how === 'direct' ? 'The game connects directly again.' : 'Saved. Press Play to open the game through it.'); }
+};
+
+// ---------- home ----------
+async function play(r18) {
+  const r = await post('/api/play', r18 ? { r18: true } : {});
+  if (!r) return;
+  if ($('#autoquit').checked && !working()) return quit();
+  toast('The game window is opening. This app is only needed for translating.', el('button', { textContent: 'Close app', onclick: quit }));
+}
+const working = () => st && (st.task === 'translating' || (st.work && st.work.state === 'running'));
+async function quit() {
+  if (working() && !confirm('A translation is running. Closing stops it; it is saved, and Resume carries on next time. Close the app?')) return;
+  try { await fetch('/api/quit', { method: 'POST', headers: { 'X-TRPGX': '1' }, body: '{}' }); } catch { }
+  $('#bye').hidden = false;
+  setTimeout(() => window.close(), 300);
+}
+$('#play').onclick = () => play(false);
+$('#play18').onclick = () => play(true);
+$('#quit').onclick = quit;
+$('#autoquit').checked = localStorage.autoquit === '1';
+$('#autoquit').onchange = e => localStorage.autoquit = e.target.checked ? '1' : '0';
+for (const site of ['dmm', 'fanza']) $('#out-' + site).onclick = async () => {
+  const name = site === 'dmm' ? 'DMM' : 'FANZA';
+  if (!confirm(`Sign out of ${name} in the browser the game uses? Close the game window first if it is open. The game then opens at the ${name} sign-in page, where you can sign in with any account.`)) return;
+  if (await post('/api/signout', { site })) toast(`Signed out of ${name}. Sign in with the account you want in the game window.`);
+};
+
+// ---------- translate ----------
+// Two scene lists of the same make: the story (ids s...) and the adult scenes (ids a...).
+function sceneList(x, adult, kinds, kindOf, picks) {
+  $(`#${x}kind`).append(...['All kinds', ...kinds.map(k => k[1]).reverse()].map(k => el('option', { value: k, textContent: k })));
+  const shown = () => { const f = $(`#${x}filter`).value.toLowerCase(), t = $(`#${x}todo`).checked, k = $(`#${x}kind`).value; return allScenes.filter(s => isAdult(s.id) === adult && s.id.includes(f) && (!t || s.done < s.total) && (k === 'All kinds' || kindOf(s.id) === k)); };
+  const count = () => { const v = shown(); $(`#${x}count`).textContent = `${n(v.length)} shown${v.length > 400 ? ' (first 400 listed)' : ''}, ${n(picks.size)} selected`; };
+  function draw() {
+    const v = shown();
+    $(`#${x}scenes`).replaceChildren(...v.slice(0, 400).map(s => el('tr', {}, el('td', {}, el('label', {}, el('input', { type: 'checkbox', checked: picks.has(s.id), onchange: e => { e.target.checked ? picks.add(s.id) : picks.delete(s.id); count(); } }), ' ' + s.id)),
+      el('td', { className: 'dim small', textContent: kindOf(s.id) }), el('td', { style: 'width:30%' }, meter(s.done, s.total)), el('td', { className: 'num', textContent: `${s.done} / ${s.total}` }))));
+    count();
+  }
+  $(`#${x}go`).onclick = () => picks.size ? post('/api/translate', { scenes: [...picks], redo: $(`#${x}redo`).checked }) : fail('Select at least one scene.');
+  $(`#${x}all`).onclick = () => { shown().forEach(s => picks.add(s.id)); draw(); };
+  $(`#${x}none`).onclick = () => { picks.clear(); draw(); };
+  $(`#${x}filter`).oninput = $(`#${x}todo`).onchange = $(`#${x}kind`).onchange = draw;
+  return draw;
+}
+const drawStory = sceneList('s', false, KINDS, kindOfScene, spicked), drawAdult = sceneList('a', true, ADULT_KINDS, kindOfAdult, apicked);
+const drawScenes = () => { drawStory(); drawAdult(); };
+async function loadScenes() { allScenes = await get('/api/scenes'); drawScenes(); }
+$('#go').onclick = () => picked.size ? post('/api/translate', { groups: [...picked], redo: $('#redo').checked }) : fail('Select at least one category.');
+$('#stop').onclick = () => post('/api/stop');
+$('#rgo').onclick = () => post('/api/resume');
+$('#rdrop').onclick = () => post('/api/discard');
+$('#update').onclick = () => post('/api/update');
+$('#build').onclick = () => post('/api/pack');
+
+// ---------- review ----------
+async function loadRows() {
+  const everyScene = $('#egroup').value.startsWith('*'), sc = everyScene ? $('#egroup').value : $('#escene').value.trim(), name = sc || $('#egroup').value;
+  try {
+    const r = await get('/api/rows?' + new URLSearchParams({ name, story: sc ? '1' : '0', q: $('#eq').value, show: $('#eshow').value, at }));
+    fail('');
+    $('#etotal').textContent = r.total ? `${n(at + 1)} to ${n(Math.min(at + 60, r.total))} of ${n(r.total)}` : 'No lines match';
+    $('#prev').disabled = !at; $('#next').disabled = at + 60 >= r.total;
+    $('#rows').replaceChildren(...r.rows.map(x => {
+      const where = x.scene || name;
+      const ta = el('textarea', { value: x.en, ariaLabel: 'English for ' + x.ja.slice(0, 40), placeholder: 'Not translated' }), note = el('div', { className: 'by' });
+      ta.onchange = async () => { note.textContent = await post('/api/save', { name: where, story: !!sc, ja: x.ja, speaker: x.speaker || '', en: ta.value }) ? 'Saved. Rebuild your pack to see it in the game.' : 'Not saved'; };
+      const rej = x.rejected && !x.en ? el('div', { className: 'alt' }, el('button', { className: 'small', textContent: 'Start from it', onclick: () => { ta.value = x.rejected.try; ta.focus(); } }),
+        el('span', {}, el('span', { className: 'warn', textContent: `Rejected (${x.rejected.why}) by ${x.rejected.by}, ${x.rejected.date}: ` }), x.rejected.try)) : null;
+      const alts = Object.entries(x.alt || {}).map(([k, v]) => el('div', { className: 'alt' },
+        el('button', { className: 'small', textContent: 'Use', ariaLabel: 'Use the translation by ' + k, onclick: async () => { if (await post('/api/use', { name: where, story: !!sc, ja: x.ja, speaker: x.speaker || '', source: k })) loadRows(); } }),
+        el('span', {}, el('span', { className: 'dim', textContent: k + ': ' }), v)));
+      return el('tr', {}, el('td', { textContent: (x.scene ? x.scene + '  ' : '') + (x.speaker ? x.speaker + '\n' : '') + x.ja }), el('td', {}, ta, el('div', { className: 'by', textContent: x.en ? 'By ' + (x.by || 'unknown') : '' }), rej, note, ...alts));
+    }));
+  } catch (e) { fail(e.message); $('#rows').replaceChildren(); $('#etotal').textContent = ''; }
+}
+$('#egroup').onchange = () => { $('#escene').value = ''; at = 0; loadRows(); };
+$('#escene').onchange = $('#eq').onchange = $('#eshow').onchange = () => { at = 0; loadRows(); };
+$('#prev').onclick = () => { at = Math.max(0, at - 60); loadRows(); };
+$('#next').onclick = () => { at += 60; loadRows(); };
+
+// ---------- packs ----------
+function coverage(c, open) {
+  const ui = c.groups.filter(g => g.total), story = c.story;
+  const rows = [...ui.map(g => [g.label, g.has, g.total, '']), ...story.map(k => [k.label, k.has, k.lines, `${n(k.full)} of ${n(k.scenes)} scenes complete`])];
+  const grid = el('div', { className: 'cov' }, ...rows.flatMap(([l, a, b, x]) => [el('span', { textContent: l, title: x }), meter(a, b), el('span', { className: 'num dim', textContent: `${pc(a, b)}%  ${n(a)} / ${n(b)}` })]));
+  const miss = story.filter(k => k.missing.length);
+  const lacks = [...ui.filter(g => g.has < g.total).map(g => `${g.label}: ${n(g.total - g.has)} lines`), ...miss.map(k => `${k.label}: ${n(k.missing.length)} scenes not complete`)];
+  return el('div', {}, grid,
+    lacks.length ? el('details', { open, style: 'margin-top:12px' }, el('summary', { textContent: `What it is missing (${lacks.length})` }),
+      el('ul', { className: 'small', style: 'margin:8px 0' }, ...lacks.map(t => el('li', { textContent: t }))),
+      ...miss.map(k => el('div', {}, el('div', { className: 'small', textContent: k.label }), el('div', { className: 'missing', textContent: k.missing.join('  ') })))) : el('p', { className: 'ok small', style: 'margin-top:10px', textContent: 'Covers everything in the game as extracted here.' }));
+}
+function packCard(x) {
+  if (x.error) return el('div', { className: 'card' }, el('h3', { textContent: x.id }), el('p', { className: 'warn', textContent: x.error }));
+  const made = Object.entries(x.made_with || {});
+  const busy = st && (st.task || working());
+  const prompts = el('details', { style: 'margin-top:12px' }, el('summary', { textContent: 'Instructions its model was given' }));
+  prompts.ontoggle = async () => { if (prompts.open && prompts.childElementCount < 2) prompts.append(promptBlocks(await get('/api/library/prompts?id=' + x.id))); };
+  const actions = [
+    x.active ? el('span', { className: 'chip acc', textContent: 'In the game' }) : el('button', { className: 'main', textContent: 'Use in the game', onclick: async () => { if (await post('/api/library/use', { id: x.id })) { toast('Reload the game to see this pack.'); loadLibrary(); } } }),
+    !x.mine && el('button', { textContent: 'Add its lines to mine', disabled: busy, title: 'Fills the lines you have not translated. Where you have a line, its version is kept to compare and switch to.', onclick: () => post('/api/library/merge', { id: x.id }) }),
+    !x.mine && el('button', { textContent: 'Carry on with this pack', disabled: busy, title: 'Makes it your pack: its lines replace your machine lines (yours are kept to switch back), and its name and author become your pack\'s. Then translate what it is missing and build.', onclick: () => confirm(`Carry on with "${x.name}"? Its lines replace your machine translations (yours are kept and can be switched back in Make my pack; hand edits stay). Its name and author become your pack's. Then translate what it is missing and build.`) && post('/api/library/edit', { id: x.id }).then(r => r && toast('When it is done, translate what is missing in Translate, then build your pack.')) }),
+    el('a', { href: x.mine ? '/pack.trpgx' : `/packs/${x.id}.trpgx`, download: (x.mine ? 'my-pack' : x.id) + '.trpgx', textContent: 'Download', className: 'small', style: 'align-self:center' }),
+    !x.mine && el('button', { className: 'link small', textContent: 'Remove', onclick: async () => { if (confirm(`Remove "${x.name}" from the library? Lines you already added to yours stay.`) && await post('/api/library/remove', { id: x.id })) loadLibrary(); } }),
+  ];
+  return el('div', { className: 'card pack' + (x.active ? ' now' : '') },
+    el('div', { className: 'row between' }, el('div', {}, el('h3', { style: 'font-size:16px;margin:0', textContent: x.name || 'Unnamed pack' }),
+      el('div', { className: 'dim small', textContent: [x.author && 'by ' + x.author, x.date, n(x.lines) + ' lines', (x.size / 1e6).toFixed(1) + ' MB'].filter(Boolean).join(' · ') })),
+      el('div', { className: 'chips' }, x.mine && el('span', { className: 'chip ok', textContent: 'Your pack' }), x.id === justAdded && el('span', { className: 'chip acc', textContent: 'Just added' }))),
+    x.notes ? el('p', { className: 'small', style: 'margin-top:6px', textContent: x.notes }) : null,
+    made.length ? el('div', { className: 'chips', style: 'margin:10px 0 12px' }, el('span', { className: 'small dim', textContent: 'Translated by' }), ...made.map(([k, v]) => el('span', { className: 'chip', textContent: `${k} ${n(v)}` }))) : el('p', { className: 'dim small', style: 'margin:8px 0 12px', textContent: 'It does not say which model made it.' }),
+    coverage(x.coverage, x.id === justAdded),
+    x.has_prompts ? prompts : null,
+    el('div', { className: 'actions' }, ...actions));
+}
+async function loadLibrary() {
+  try { lib = await get('/api/library'); } catch (e) { return fail(e.message); }
+  if (justAdded) lib.sort((a, b) => (b.id === justAdded) - (a.id === justAdded));
+  $('#library').replaceChildren(...(lib.length ? lib.map(packCard) : [el('p', { className: 'dim', textContent: 'No packs yet. Build yours below, or add one from someone else.' })]));
+}
+async function addFile(f) {
+  if (!f) return;
+  const data = await new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result.split(',')[1]); x.readAsDataURL(f); });
+  toast('Reading the pack');
+  const r = await post('/api/library/add', { data });
+  if (r) { justAdded = r.id; await loadLibrary(); toast('Added. Its card shows what it covers and what it is missing.'); }
+}
+$('#pfile').onchange = e => addFile(e.target.files[0]);
+const drop = $('#drop');
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFile(e.dataTransfer.files[0]); };
+
+async function loadSummary() {
+  try { sum = await get('/api/summary'); } catch (e) { return fail(e.message); }
+  if (!include) include = new Set([...sum.groups, sum.story, sum.adult].filter(g => g.on).map(g => g.id));
+  const busy = st && (st.task || working());
+  $('#parts').replaceChildren(...[...sum.groups, sum.story, sum.adult].map(g => {
+    const src = Object.entries(g.sources || {}), used = src.filter(([, c]) => c[0]), other = src.filter(([, c]) => c[1]);
+    const pick = el('select', { ariaLabel: 'Switch ' + g.label + ' to', disabled: !other.length || busy }, el('option', { value: '', textContent: other.length ? 'Choose' : 'Nothing else kept' }), ...other.map(([k, c]) => el('option', { value: k, textContent: `${k} (${n(c[1])})` })));
+    const go = el('button', { className: 'small', textContent: 'Switch', disabled: true, onclick: () => post('/api/switch', { target: g.id, source: pick.value }) });
+    pick.onchange = () => { go.disabled = !pick.value || busy; };
+    const box = el('input', { type: 'checkbox', checked: include.has(g.id), ariaLabel: 'Include ' + g.label, onchange: e => e.target.checked ? include.add(g.id) : include.delete(g.id) });
+    const total = g.id === 'story' || g.id === 'adult' ? `${n(g.done)} lines, ${n(g.scenes_done)} of ${n(g.scenes)} scenes` : `${n(g.done)} of ${n(g.total)}`;
+    return el('tr', {}, el('td', {}, box), el('td', { textContent: g.label }), el('td', { className: 'num', textContent: total }),
+      el('td', { className: 'by' }, ...(used.length ? used.map(([k, c]) => el('div', { textContent: `${k}: ${n(c[0])}` })) : ['nothing yet'])),
+      el('td', {}, el('div', { className: 'row' }, pick, go)));
+  }));
+}
+$('#pmake').onclick = () => post('/api/pack', { name: $('#pname').value.trim() || 'My translation', author: $('#pauthor').value.trim(), notes: $('#pnotes').value.trim(), include: [...include || []], pictures: $('#ppics').checked })
+  .then(r => r && toast('Building your pack. The game takes it the next time it loads.'));
+function promptBlocks(p) {
+  if (!p || !p.menus) return el('p', { className: 'dim small', textContent: 'Not recorded.' });
+  const block = (title, text) => [el('div', { className: 'dim small', textContent: title }), el('pre', { textContent: text })];
+  return el('div', {}, ...block('Menus, skills, items and other game text', p.menus), ...block('"It is ..." for each category', Object.entries(p.kinds || {}).map(([k, v]) => `${k}: ${v}`).join('\n')),
+    ...block('Story lines', p.story), ...block('Added when a reply is rejected and asked again', Object.entries(p.retry || {}).map(([k, v]) => `${k}: ${v}`).join('\n')), ...(p.settings ? block('Settings and checks', p.settings) : []));
+}
+$('#pprompts').ontoggle = async () => { if ($('#pprompts').open && !$('#prompts').childElementCount) $('#prompts').append(promptBlocks(await get('/api/prompts'))); };
+
+// ---------- settings ----------
+$('#hfgo').onclick = () => post('/api/pull', { model: $('#hf').value.trim() });
+$('#unload').onclick = () => post('/api/unload');
+$('#apigo').onclick = () => post('/api/model', { api_url: $('#apiurl').value.trim(), api_model: $('#apimodel').value.trim() });
+
+refresh(); loadScenes().then(refresh); setInterval(refresh, 2000); setInterval(loadScenes, 60000);
+setInterval(() => { if (!$('[data-page=packs]').hidden) loadSummary(); }, 20000);
+</script>
+</body>
+</html>

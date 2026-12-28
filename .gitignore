@@ -1,0 +1,34 @@
+# Each person's own setup
+.venv/
+__pycache__/
+settings.json
+launch.json
+found.json
+# Your VPN file and wireproxy, and the game's own browser profile (holds your sign-in)
+vpn/
+game-browser/
+# Shortcuts hold this computer's paths (python launch.py --shortcuts makes them)
+*.lnk
+work.lock
+work.json
+work.stop
+models/
+tools/
+
+# The game's own files and text: every user downloads them from the game (python trpgx.py update / extract).
+# Do not publish them: they are the game's content and contain Japanese game text.
+original/
+text/
+ui/
+japanese_strings.json
+report.txt
+
+# Recordings of a browser session can hold account cookies and tokens: never publish them
+*.har
+
+# Built packs are shared as releases or links, not in the repository
+packs/
+*.trpgx
+
+# Logs of long runs
+*.log

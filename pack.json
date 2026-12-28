@@ -1,0 +1,22 @@
+{
+ "name": "Taimanin RPG English",
+ "author": "",
+ "notes": "",
+ "include": [
+  "menus",
+  "screens",
+  "names",
+  "skills",
+  "items",
+  "quests",
+  "battle",
+  "system",
+  "profiles",
+  "voices",
+  "story",
+  "adult"
+ ],
+ "pictures": true,
+ "active": "mine",
+ "last_site": "fanza"
+}
