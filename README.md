@@ -4,7 +4,13 @@
 
 An English translation of Taimanin RPG (DMM GAMES, all ages) and Taimanin RPGX (FANZA GAMES, R18). It works in your own
 browser while you play. Nothing on the game's servers is changed, and no game files or Japanese game text are in this
-repository: each player's computer reads them from the game itself.
+repository (apart from what shows in the screenshots): each player's computer reads them from the game itself.
+
+| | |
+|---|---|
+| ![The lobby in English](docs/screenshots/game-lobby.jpg) | ![The game menu in English](docs/screenshots/game-menu.jpg) |
+| ![A story scene with dialogue in English](docs/screenshots/game-story-dialogue.jpg) | ![Story narration in English](docs/screenshots/game-story-intro.jpg) |
+| ![Unit skills in English](docs/screenshots/game-skills.jpg) | ![The story library in English](docs/screenshots/game-library.jpg) |
 
 There are two ways to use it:
 
@@ -56,6 +62,29 @@ with about 10 GB of free memory (or any OpenAI-style server such as LM Studio or
 The app downloads the game's files for translating (`update`), translates with a model on your own PC, lets you
 review lines and builds your pack. While it runs, the game gets your pack by itself. See [SYSTEM.md](SYSTEM.md) for
 everything it does.
+
+![The app's Home page: Play buttons, the pack in use, translation progress and browser setup](docs/screenshots/app-home.png)
+
+<details>
+<summary>More of the app</summary>
+
+**Translate:** choose what to translate, by category or scene by scene.
+
+![The Translate page](docs/screenshots/app-translate.png)
+
+**Review:** every line next to its Japanese, with who translated it. Edit a line and it is saved.
+
+![The Review page](docs/screenshots/app-review.png)
+
+**Packs:** what a pack covers, before you use it.
+
+![The Packs page](docs/screenshots/app-packs.png)
+
+**Settings:** the translation model, another AI server, and the game connection (VPN).
+
+![The Settings page](docs/screenshots/app-settings.png)
+
+</details>
 
 ### Playing through a VPN
 
