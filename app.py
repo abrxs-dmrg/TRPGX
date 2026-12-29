@@ -8,10 +8,16 @@ PORT = 8765
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
 
+def app_script():
+    """The userscript as the app serves it: without the release's @updateURL/@downloadURL, so a copy installed from the
+    app keeps updating from the app."""
+    text = (B.ROOT / "trpgx-english.user.js").read_text(encoding="utf-8")
+    return "".join(l for l in text.splitlines(True) if not l.startswith(("// @updateURL", "// @downloadURL")))
+
 def dev_script():
     """A development copy of the userscript: the same header, but the body is read from this folder's file on every
     page load, so edits apply on reload with no Update click. Needs "Allow access to file URLs" for Tampermonkey."""
-    text = (B.ROOT / "trpgx-english.user.js").read_text(encoding="utf-8")
+    text = app_script()
     head = text[:text.index("// ==/UserScript==")]
     head = head.replace("// @name         Taimanin RPGX English story text", "// @name         Taimanin RPGX English (development copy)")
     head = head.replace("// @namespace    local.trpgx", "// @namespace    local.trpgx.dev")
@@ -354,7 +360,7 @@ class Handler(BaseHTTPRequestHandler):
             elif u.path in ("/logo.png", "/logo.ico"):
                 self.send(200, (B.ROOT / "assets" / name).read_bytes(), "image/png" if name.endswith("png") else "image/x-icon")
             elif u.path == "/trpgx-english.user.js":
-                self.send(200, (B.ROOT / name).read_bytes(), "application/javascript; charset=utf-8")
+                self.send(200, app_script().encode(), "application/javascript; charset=utf-8")
             elif u.path == "/trpgx-dev.user.js":
                 self.send(200, dev_script().encode(), "application/javascript; charset=utf-8")
             else:
