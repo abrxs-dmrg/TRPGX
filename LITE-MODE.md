@@ -65,13 +65,36 @@ backslashes:
 
 To check the link, paste it into the browser's address bar: it should download or show the file, not "file not found".
 
-### 5. Give the link to the script
+### 5. Put the link in the script
 
-1. Open the game.
-2. Click the Tampermonkey icon and choose **English text packs**.
-3. Paste the file link into the link box and press **Add from link**. It says "Added ...".
-4. If a pack the script downloaded is listed too, it is now switched off. You can press **Remove** on it.
-5. Press **Reload the game**.
+1. Click the Tampermonkey icon, then **Dashboard**, and click the script's name, **Taimanin RPGX English story text**.
+   The editor opens.
+2. Find this line (line 34, near the top; Ctrl+F `DEFAULT_PACKS` finds it):
+
+   ```js
+     const DEFAULT_PACKS = ['https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/pack.trpgx'];
+   ```
+
+3. Replace the address between the quotes with your file link from step 4, and keep the quotes, brackets and
+   semicolon:
+
+   ```js
+     const DEFAULT_PACKS = ['file:///C:/TRPGX/pack.trpgx'];
+   ```
+
+4. Press **Ctrl+S** (or File, Save).
+5. **Only if the game already ran with the script:** it has a pack stored, and the line above is only used when there
+   is none. On the game page click the Tampermonkey icon, choose **English text packs** and press **Remove** on the
+   pack listed there.
+6. Open or reload the game. A line at the top says it is reading the English text from your computer, then the game
+   is in English.
+
+From then on the script reads the file at every start. When Tampermonkey updates the script, the line goes back to
+the GitHub address; that does no harm, because the line is only used when no pack is stored, and yours is.
+
+**Without editing the script:** on the game page click the Tampermonkey icon, choose **English text packs**, paste the
+file link into the link box, press **Add from link** and then **Reload the game**. It does the same: a downloaded
+pack, if there is one, is switched off.
 
 ### Updating a pack you linked
 

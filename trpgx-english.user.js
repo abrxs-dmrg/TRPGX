@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Taimanin RPGX English story text
 // @namespace    local.trpgx
-// @version      0.14
+// @version      0.15
 // @description  Shows the game in English using text packs. No other program has to run.
 // @match        https://taimanin-rpg.com/*
 // @match        https://*.taimanin-rpg.com/*
@@ -26,7 +26,7 @@
 // ==/UserScript==
 (function () {
   'use strict';
-  const VERSION = '0.14', APP = 'http://127.0.0.1:8765/';
+  const VERSION = '0.15', APP = 'http://127.0.0.1:8765/';
   // Lite mode: packs downloaded by themselves only when no pack is installed yet (none added from a file, a link or the
   // translator app), and kept up to date. Adding a pack by hand later switches the downloaded one off. The address below always
   // gives the newest release. Once a day the script reads the small pack.json next to the pack and downloads the pack
@@ -580,7 +580,7 @@
     } catch (e) { log('translator app not used:', e.message); }
     if (!list().length) {
       for (const link of DEFAULT_PACKS) {
-        const shown = notice('Downloading the English text. This happens once and takes a minute or two.');
+        const shown = notice(/^file:/i.test(link) ? 'Reading the English text from your computer. This happens once.' : 'Downloading the English text. This happens once and takes a minute or two.');
         try {
           await install(await get(link, 600000, (r) => r.total && shown('Downloading the English text: ' + Math.round(100 * r.loaded / r.total) + '% of ' + Math.round(r.total / 1e6) + ' MB. This happens once.')), link);
           shown('');
