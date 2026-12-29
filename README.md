@@ -25,6 +25,9 @@ a file), or make your own in full mode.
 
 ## Lite mode: only the script and a pack
 
+**Ready-made:** the newest [release](../../releases/latest) has the script and a pack, and
+[LITE-MODE.md](LITE-MODE.md) walks through placing the pack and pointing the script at it. In short:
+
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome, Edge or Brave. Open the browser's Extensions page,
    choose Tampermonkey's **Details** and turn on **Allow User Scripts**.
 2. Open `trpgx-english.user.js` from this repository (on GitHub: open the file, then **Raw**). Tampermonkey shows its
