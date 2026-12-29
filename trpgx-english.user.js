@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Taimanin RPGX English story text
 // @namespace    local.trpgx
-// @version      0.13
+// @version      0.14
 // @description  Shows the game in English using text packs. No other program has to run.
 // @match        https://taimanin-rpg.com/*
 // @match        https://*.taimanin-rpg.com/*
@@ -17,15 +17,20 @@
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
 // @connect      127.0.0.1
+// @connect      github.com
+// @connect      objects.githubusercontent.com
+// @connect      release-assets.githubusercontent.com
 // @connect      *
+// @updateURL    https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js
+// @downloadURL  https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js
 // ==/UserScript==
 (function () {
   'use strict';
-  const VERSION = '0.13', APP = 'http://127.0.0.1:8765/';
-  // Lite mode: pack links added by themselves when no pack is installed yet. Whoever shares the script can put the link
-  // of their pack here, for example https://github.com/OWNER/REPO/releases/latest/download/pack.trpgx (that address
-  // always gives the newest release). Players can still add or remove packs in the "English text packs" menu.
-  const DEFAULT_PACKS = [];
+  const VERSION = '0.14', APP = 'http://127.0.0.1:8765/';
+  // Lite mode: packs downloaded by themselves when no pack is installed yet, and kept up to date. The address below always
+  // gives the newest release. Once a day the script reads the small pack.json next to the pack and downloads the pack
+  // again only when its "rev" changed. Players can still add or remove packs in the "English text packs" menu.
+  const DEFAULT_PACKS = ['https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/pack.trpgx'];
   // Links a pack may come from: https, a file on this computer (Tampermonkey needs "Allow access to file URLs"),
   // or a server on this computer.
   const LINK = /^(https:\/\/|file:\/\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/i;
@@ -531,9 +536,9 @@
   const list = () => GM_getValue('packs', []);           // [{id, name, author, notes, rev, date, lines, on, from}], first one wins
   const save = (l) => GM_setValue('packs', l);
 
-  function get(url, timeout) {
+  function get(url, timeout, progress) {
     return new Promise((resolve, reject) => GM_xmlhttpRequest({
-      method: 'GET', url, responseType: 'arraybuffer', timeout,
+      method: 'GET', url, responseType: 'arraybuffer', timeout, onprogress: progress,
       onload: (r) => r.status === 200 ? resolve(new Uint8Array(r.response)) : reject(new Error('answer ' + r.status)),
       onerror: () => reject(new Error('no connection')), ontimeout: () => reject(new Error('no answer')),
     }));
@@ -572,14 +577,44 @@
     } catch (e) { log('translator app not used:', e.message); }
     if (!list().length) {
       for (const link of DEFAULT_PACKS) {
-        try { await install(await get(link, 60000), link); } catch (e) { log('could not get', link, e.message); }
+        const shown = notice('Downloading the English text. This happens once and takes a minute or two.');
+        try {
+          await install(await get(link, 600000, (r) => r.total && shown('Downloading the English text: ' + Math.round(100 * r.loaded / r.total) + '% of ' + Math.round(r.total / 1e6) + ' MB. This happens once.')), link);
+          shown('');
+        } catch (e) { log('could not get', link, e.message); shown('The English text could not be downloaded (' + e.message + '). Open "English text packs" in the Tampermonkey menu to try again.', 15000); }
       }
     }
     for (const x of list()) {
       // links are checked once a day, files on this computer at every start (the new copy is used from the next start)
       if (!x.on || !x.from || x.from.startsWith(APP) || (!/^file:/i.test(x.from) && Date.now() - x.checked < 864e5)) continue;
-      get(x.from, 20000).then((b) => install(b, x.from)).catch((e) => log('could not refresh', x.name, e.message));   // used from the next start
+      newer(x).then((yes) => yes ? get(x.from, 600000).then((b) => install(b, x.from)) : touch(x))
+        .catch((e) => log('could not refresh', x.name, e.message));   // used from the next start
     }
+  }
+  /** False when the pack.json beside a downloaded pack says it has not changed; true when it changed or cannot be read. */
+  async function newer(x) {
+    if (!/^https:.*\.trpgx$/i.test(x.from)) return true;
+    try { const info = JSON.parse(new TextDecoder().decode(await get(x.from.replace(/\.trpgx$/i, '.json'), 20000))); return !info.rev || info.rev !== x.rev; }
+    catch (_) { return true; }
+  }
+  function touch(x) { const l = list(), o = l.find((y) => y.id === x.id); if (o) { o.checked = Date.now(); save(l); } }
+  /** A line of text over the game; returns a function that changes it ('' removes it). */
+  function notice(text) {
+    let box = null, timer = 0;
+    const show = (t, ms) => {
+      clearTimeout(timer);
+      if (!t) { if (box) box.remove(); box = null; return; }
+      if (!box) {
+        box = document.createElement('div');
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;max-width:90vw;padding:8px 14px;border-radius:8px;background:#16191dee;color:#e9edf1;border:1px solid #3a424b;font:14px/1.4 system-ui,sans-serif;pointer-events:none';
+        (document.body || document.documentElement).append(box);
+      }
+      box.textContent = t;
+      if (ms) timer = setTimeout(() => show(''), ms);
+    };
+    show(text);
+    return show;
   }
   /** All packs that are switched on, merged. */
   async function merged() {

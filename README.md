@@ -17,38 +17,28 @@ There are two ways to use it:
 | | Lite mode | Full mode |
 |---|---|---|
 | For | playing in English | translating, correcting, making packs |
-| Needs | a Chromium browser, Tampermonkey, the script, a pack | the same, plus Python 3 and this folder |
+| Needs | a Chromium browser, Tampermonkey, the script | the same, plus Python 3 and this folder |
 | Game window without tabs, VPN for the game only | no | yes |
 
 A **pack** (`.trpgx`) holds the English lines. Get one from whoever shares it (a release of this repository, a link,
 a file), or make your own in full mode.
 
-## Lite mode: only the script and a pack
-
-**Ready-made:** the newest [release](../../releases/latest) has the script and a pack, and
-[LITE-MODE.md](LITE-MODE.md) walks through placing the pack and pointing the script at it. In short:
+## Lite mode: only the script
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome, Edge or Brave. Open the browser's Extensions page,
    choose Tampermonkey's **Details** and turn on **Allow User Scripts**.
-2. Open `trpgx-english.user.js` from this repository (on GitHub: open the file, then **Raw**). Tampermonkey shows its
-   install page: press **Install**.
-3. Open the game:
-   all ages `https://play.games.dmm.com/game/taimanin_rpg`,
-   R18 `https://play.games.dmm.co.jp/game/taimanin_rpgx`.
-4. When no pack is installed yet, the **English text packs** window opens by itself (later: Tampermonkey menu,
-   "English text packs"). Add the pack in one of these ways:
-   - **Link:** paste an `https://` link to the pack and press **Add from link**. It checks for a newer version once a day.
-   - **File:** choose the `.trpgx` file. To use a newer pack later, add the new file again.
-   - **File on your computer that you replace now and then:** turn on **Allow access to file URLs** in Tampermonkey's
-     Details, put the pack somewhere fixed and add it as a link such as `file:///C:/Games/TRPGX/pack.trpgx`.
-     Copy a newer pack over that file and the game takes it at its next start.
-5. Press **Reload the game**. The first load with a new pack takes a little longer.
+2. Open [trpgx-english.user.js](../../releases/latest/download/trpgx-english.user.js) and press **Install**.
+3. Open the game (all ages `https://play.games.dmm.com/game/taimanin_rpg`, R18
+   `https://play.games.dmm.co.jp/game/taimanin_rpgx`). The first start downloads the English pack from the newest
+   [release](../../releases/latest) by itself, then the game is in English. Script and pack update by themselves.
 
-The Tampermonkey menu on the game page also has "Open the game in its own window" and "Only the game in this tab".
+[LITE-MODE.md](LITE-MODE.md) has the same steps with troubleshooting. Other packs (a file or a link) can be added in
+the Tampermonkey menu on the game page, **English text packs**; a `file:///` link needs **Allow access to file URLs**
+in Tampermonkey's Details.
 
-**Sharing the script with a pack built in:** put your pack's link in `DEFAULT_PACKS` at the top of the script. For a
-GitHub release use `https://github.com/OWNER/REPO/releases/latest/download/pack.trpgx`, which always points to the
-newest release. Players who install that script get the pack with no clicks.
+**Sharing your own build:** put your pack's link in `DEFAULT_PACKS` at the top of the script (and your own address in
+`@updateURL`/`@downloadURL`). Upload a `pack.json` holding `{"rev": "..."}` next to the pack so players only download
+it again when it changed.
 
 ## Full mode: the app
 
