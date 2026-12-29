@@ -5,15 +5,24 @@ No Python, no translator app, no files to place. Works for Taimanin RPG (DMM GAM
 
 ## 1. Install Tampermonkey
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) from your browser's extension store.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) from your browser's extension store
+   ([Chrome Web Store](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo), also works in Brave;
+   [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjjpkllbbcglkdffhllfanklkhom)).
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`), press **Details** under Tampermonkey and
    turn on **Allow User Scripts**. (No such switch? Turn on **Developer mode** at the top right of that page instead.)
 
 ## 2. Install the script
 
-Open this link and press **Install** on the page Tampermonkey shows:
+Click this link, then press **Install** on the page Tampermonkey shows:
 
-**[trpgx-english.user.js](https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js)**
+<p align="center">
+  <a href="https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js"><img src="https://img.shields.io/badge/2.%20Install-the%20script-2ea44f?style=for-the-badge" alt="2. Install the script"></a>
+</p>
+
+**[Install the script](https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js)** (https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js)
+
+If the link only downloads the file instead: open Tampermonkey's **Dashboard**, drag `trpgx-english.user.js` from your
+Downloads folder onto it and press **Install**.
 
 ## 3. Play
 

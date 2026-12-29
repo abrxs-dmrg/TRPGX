@@ -12,6 +12,15 @@ repository (apart from what shows in the screenshots): each player's computer re
 | ![A story scene with dialogue in English](docs/screenshots/game-story-dialogue.jpg) | ![Story narration in English](docs/screenshots/game-story-intro.jpg) |
 | ![Unit skills in English](docs/screenshots/game-skills.jpg) | ![The story library in English](docs/screenshots/game-library.jpg) |
 
+**Quick start:** install [Tampermonkey](https://www.tampermonkey.net/) (then turn on **Allow User Scripts** in its Details on the browser's
+Extensions page), click **[Install the script](https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js)** and press **Install**, then open the game. Details in
+[LITE-MODE.md](LITE-MODE.md).
+
+<p align="center">
+  <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/1.%20Get-Tampermonkey-00485b?style=for-the-badge" alt="1. Get Tampermonkey"></a>
+  <a href="https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js"><img src="https://img.shields.io/badge/2.%20Install-the%20script-2ea44f?style=for-the-badge" alt="2. Install the script"></a>
+</p>
+
 There are two ways to use it:
 
 | | Lite mode | Full mode |
@@ -27,7 +36,7 @@ a file), or make your own in full mode.
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome, Edge or Brave. Open the browser's Extensions page,
    choose Tampermonkey's **Details** and turn on **Allow User Scripts**.
-2. Open [trpgx-english.user.js](../../releases/latest/download/trpgx-english.user.js) and press **Install**.
+2. Click **[Install the script](https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/trpgx-english.user.js)** and press **Install** on the page Tampermonkey shows.
 3. Open the game (all ages `https://play.games.dmm.com/game/taimanin_rpg`, R18
    `https://play.games.dmm.co.jp/game/taimanin_rpgx`). The first start downloads the English pack from the newest
    [release](../../releases/latest) by itself, then the game is in English. Script and pack update by themselves.
