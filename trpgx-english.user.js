@@ -27,7 +27,8 @@
 (function () {
   'use strict';
   const VERSION = '0.14', APP = 'http://127.0.0.1:8765/';
-  // Lite mode: packs downloaded by themselves when no pack is installed yet, and kept up to date. The address below always
+  // Lite mode: packs downloaded by themselves only when no pack is installed yet (none added from a file, a link or the
+  // translator app), and kept up to date. Adding a pack by hand later switches the downloaded one off. The address below always
   // gives the newest release. Once a day the script reads the small pack.json next to the pack and downloads the pack
   // again only when its "rev" changed. Players can still add or remove packs in the "English text packs" menu.
   const DEFAULT_PACKS = ['https://github.com/abrxs-dmrg/TRPGX/releases/latest/download/pack.trpgx'];
@@ -564,6 +565,8 @@
     const e = { id: old ? old.id : 'p' + Date.now(), name: s(p.name) || 'Unnamed pack', author: s(p.author), notes: s(p.notes), date: s(p.date),
       rev: s(p.rev) || String(Date.now()), lines: PARTS.reduce((n, k) => n + Object.keys(p[k]).length, 0), on: old ? old.on : true, from: from || '', checked: Date.now() };
     GM_setValue('pack:' + e.id, b64(zipped));
+    // A pack set up by hand (a file, a link, the app) replaces the downloaded default one: that one is switched off.
+    if (!old && !DEFAULT_PACKS.includes(from)) for (const y of l) if (DEFAULT_PACKS.includes(y.from)) y.on = false;
     if (old) l[l.indexOf(old)] = e; else l.unshift(e);
     save(l);
     log('saved pack', e.name, e.lines, 'lines');
