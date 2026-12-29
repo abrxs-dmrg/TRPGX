@@ -25,8 +25,63 @@ Open the game and sign in:
 The first time, a line at the top says it is downloading the English text (about 34 MB, a minute or two), then the
 game starts in English. That's all.
 
+Prefer to download the pack yourself and point the script at it? See
+[Instead: use a pack file you downloaded yourself](#instead-use-a-pack-file-you-downloaded-yourself).
+
 **Updates come by themselves:** Tampermonkey updates the script, and the script checks for a newer pack once a day and
 uses it from the next start.
+
+## Instead: use a pack file you downloaded yourself
+
+Use this to play offline from GitHub, to use another pack, or to pick when you update. When a pack is set up this way
+the script does not download one, and a pack it downloaded before is switched off.
+
+### 1. Download the pack
+
+From the [newest release](https://github.com/abrxs-dmrg/TRPGX/releases/latest), download `pack.trpgx` (about 34 MB).
+
+### 2. Put it in a folder that stays put
+
+Make a folder whose path you will not change, and move `pack.trpgx` into it. For example:
+
+    C:\TRPGX\pack.trpgx
+
+### 3. Let Tampermonkey read files on your computer
+
+Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`), press **Details** under Tampermonkey and turn
+on **Allow access to file URLs**.
+
+### 4. Write the file link
+
+The script finds the pack by a **file link**: `file:///` followed by the path, with forward slashes instead of
+backslashes:
+
+| Where the pack is | Its file link |
+|---|---|
+| `C:\TRPGX\pack.trpgx` | `file:///C:/TRPGX/pack.trpgx` |
+| `D:\Games\Taimanin\pack.trpgx` | `file:///D:/Games/Taimanin/pack.trpgx` |
+| `C:\My Games\pack.trpgx` (a space) | `file:///C:/My%20Games/pack.trpgx` (write a space as `%20`) |
+| Mac: `/Users/you/TRPGX/pack.trpgx` | `file:///Users/you/TRPGX/pack.trpgx` |
+
+To check the link, paste it into the browser's address bar: it should download or show the file, not "file not found".
+
+### 5. Give the link to the script
+
+1. Open the game.
+2. Click the Tampermonkey icon and choose **English text packs**.
+3. Paste the file link into the link box and press **Add from link**. It says "Added ...".
+4. If a pack the script downloaded is listed too, it is now switched off. You can press **Remove** on it.
+5. Press **Reload the game**.
+
+### Updating a pack you linked
+
+Download the newer `pack.trpgx` and copy it over the old one in the same folder. At every game start the script reads
+that file again and stores the new copy, which the game uses from the **next** start: reload the game twice.
+
+### Without a file link
+
+In **English text packs**, use **Add from file** and choose `pack.trpgx`. This needs no "Allow access to file URLs",
+but the script keeps its own copy: to use a newer pack, add the new file again.
 
 ## If the game stays in Japanese
 
@@ -35,7 +90,7 @@ uses it from the next start.
 - **Click the Tampermonkey icon on the game page:** the script should be listed and switched on. If Tampermonkey shows
   a message about user scripts, "Allow User Scripts" (step 1) is still off.
 - **The download failed** (a message says so): reload the game to try again, or open **English text packs** in the
-  Tampermonkey menu. There you can also add a `pack.trpgx` you downloaded yourself with **Add from file**.
+  Tampermonkey menu. Or set the pack up yourself (see "Instead: use a pack file you downloaded yourself").
 - Text that is part of a picture (some banners and title art) may stay in Japanese.
 
 ## Options in the Tampermonkey menu on the game page

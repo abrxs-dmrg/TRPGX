@@ -32,7 +32,8 @@ a file), or make your own in full mode.
    `https://play.games.dmm.co.jp/game/taimanin_rpgx`). The first start downloads the English pack from the newest
    [release](../../releases/latest) by itself, then the game is in English. Script and pack update by themselves.
 
-[LITE-MODE.md](LITE-MODE.md) has the same steps with troubleshooting. Other packs (a file or a link) can be added in
+[LITE-MODE.md](LITE-MODE.md) has the same steps with troubleshooting, and the steps to download the pack yourself and
+link it to the script by its file path instead. Other packs (a file or a link) can be added in
 the Tampermonkey menu on the game page, **English text packs**; a `file:///` link needs **Allow access to file URLs**
 in Tampermonkey's Details.
 
